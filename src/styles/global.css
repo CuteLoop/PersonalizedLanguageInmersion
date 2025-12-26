@@ -1,0 +1,489 @@
+/* =========================================================
+   global.css — Cosmic Paper (Neutral Starter)
+   - deep space background (with stars + glare)
+   - minimal paper reading surface
+   - consistent wrappers: .wrap, .container, .paper
+   ========================================================= */
+
+/* -----------------------------
+   Design tokens
+------------------------------ */
+:root {
+  /* Sizing / layout */
+  --container-max: 78ch;        /* comfortable reading width */
+  --gutter: 1rem;               /* page edge padding */
+  --container-pad: 2.25rem;     /* paper padding */
+  --radius: 0.95rem;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Paper surface */
+  --paper: rgba(248, 250, 252, 0.86);
+  --paper-border: rgba(229, 231, 235, 0.55);
+  --ink: #0f172a;
+  --ink-muted: #475569;
+
+  /* Header/footer on space */
+  --space-text: rgba(255, 255, 255, 0.92);
+  --space-muted: rgba(255, 255, 255, 0.72);
+  --space-border: rgba(229, 231, 235, 0.12);
+
+  /* Space background defaults (theme overrides below) */
+  --space-a: #070b18;
+  --space-b: #0b1020;
+  --space-c: #0f172a;
+
+  /* Accent sprinkles */
+  --spr-pink: #f472b6;
+  --spr-green: #4ade80;
+  --spr-yellow: #facc15;
+  --spr-blue: #60a5fa;
+  --spr-red: #f87171;
+
+  /* Terminal accent */
+  --terminal-green: #22c55e;
+}
+
+/* -----------------------------
+   Base / reset
+------------------------------ */
+* { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink);
+
+  /* Background “window view”: gradients */
+  background:
+    radial-gradient(1200px 700px at 15% 10%, rgba(96,165,250,0.12), transparent 55%),
+    radial-gradient(1000px 650px at 85% 25%, rgba(244,114,182,0.10), transparent 55%),
+    radial-gradient(900px 600px at 40% 95%, rgba(74,222,128,0.10), transparent 55%),
+    linear-gradient(180deg, var(--space-a), var(--space-b) 45%, var(--space-c));
+}
+
+/* Stars layer */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: -2;
+
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.80) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,255,255,0.45) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(244,114,182,0.55) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(74,222,128,0.55) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(250,204,21,0.55) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(96,165,250,0.55) 1px, transparent 1.7px);
+
+  background-size:
+    190px 190px,
+    270px 270px,
+    340px 340px,
+    420px 420px,
+    520px 520px,
+    610px 610px,
+    760px 760px;
+
+  background-position:
+    0 0,
+    40px 70px,
+    120px 10px,
+    0 120px,
+    140px 220px,
+    30px 340px,
+    220px 420px;
+}
+
+/* Glare layer (spaceship window vibe) */
+html::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.22;
+  transform: rotate(-8deg);
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,255,255,0.25) 20%,
+      transparent 45%,
+      rgba(255,255,255,0.12) 60%,
+      transparent 75%
+    );
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Better default focus */
+:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.8);
+  outline-offset: 2px;
+}
+
+/* -----------------------------
+   Wrappers (the “system”)
+------------------------------ */
+
+/* Full-width alignment wrapper for header/footer */
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Content area wrapper (paper sits inside this) */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 2.5rem auto;
+  padding: var(--container-pad);
+}
+
+/* Paper surface */
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--paper-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.35),
+    0 2px 0 rgba(255,255,255,0.15) inset;
+}
+
+/* Optional: tighter paper for lists */
+.paper.compact {
+  padding: 1.5rem;
+}
+
+/* -----------------------------
+   Typography
+------------------------------ */
+h1, h2, h3 {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.1rem;
+}
+
+h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+p { margin: 1rem 0; color: var(--ink); }
+
+.meta { color: var(--ink-muted); }
+
+/* Prose block (for posts) */
+.prose {
+  color: var(--ink);
+}
+
+.prose p { color: var(--ink); }
+.prose a { text-decoration-thickness: 1px; }
+
+/* -----------------------------
+   Links
+------------------------------ */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 23, 42, 0.25);
+  text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--terminal-green);
+  text-decoration-color: rgba(34, 197, 94, 0.55);
+}
+
+/* -----------------------------
+   Code (terminal accent)
+------------------------------ */
+pre, code {
+  font-family: var(--font-mono);
+}
+
+pre {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.20);
+  overflow-x: auto;
+}
+
+code {
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.4rem;
+}
+
+/* -----------------------------
+   Header / Nav (space layer)
+------------------------------ */
+.site-header {
+  border-bottom: 1px solid var(--space-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.site-header,
+.site-header a,
+.site-header button {
+  color: var(--space-text);
+}
+
+/* Menu button (mobile) */
+.menu {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(229, 231, 235, 0.16);
+  color: var(--space-text);
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+}
+
+.menu:hover,
+.menu:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+/* Nav list */
+.nav-links {
+  width: 100%;
+  display: none; /* hidden until menu opens on mobile */
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header.menu-open .nav-links {
+  display: block;
+}
+
+.nav-links a {
+  display: block;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  text-decoration: none;
+  color: var(--space-text);
+  border-radius: 0.6rem;
+  font-weight: 650;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Desktop nav */
+@media (min-width: 636px) {
+  .menu { display: none; }
+
+  .nav-links {
+    display: flex;
+    gap: 0.65rem;
+    width: auto;
+    margin: 0;
+  }
+
+  .nav-links a { padding: 0.5rem 0.75rem; }
+
+  .site-header.menu-open .nav-links { display: flex; }
+}
+
+/* -----------------------------
+   Footer (space layer)
+------------------------------ */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--space-border);
+  color: var(--space-muted);
+}
+
+.site-footer .meta {
+  color: var(--space-muted);
+}
+
+.site-footer a {
+  color: var(--space-text);
+  text-decoration-color: rgba(255,255,255,0.22);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--terminal-green);
+  text-decoration-color: rgba(34, 197, 94, 0.55);
+}
+
+/* -----------------------------
+   Buttons (optional utility)
+------------------------------ */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: rgba(248, 250, 252, 0.7);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: rgba(244, 114, 182, 0.35);
+}
+
+.btn.primary {
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+/* -----------------------------
+   Theme presets
+------------------------------ */
+html[data-theme="midnight"] {
+  --space-a: #070b18;
+  --space-b: #0b1020;
+  --space-c: #0f172a;
+}
+
+html[data-theme="galaxy-donut"] {
+  --space-a: #0b0820;
+  --space-b: #120a2a;
+  --space-c: #061a33;
+}
+
+html[data-theme="starry-night"] {
+  --space-a: #050a18;
+  --space-b: #061a34;
+  --space-c: #0a2a5a;
+}
+
+/* -----------------------------
+   Small screens
+------------------------------ */
+@media (max-width: 640px) {
+  :root {
+    --container-pad: 1.25rem;
+    --container-max: 72ch;
+  }
+
+  .container {
+    margin: 1.25rem auto;
+  }
+
+  h1 { font-size: 1.8rem; }
+}
+
+
+
+/* Tags */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.tag a {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.tag a:hover,
+.tag a:focus-visible {
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* -----------------------------
+   Media containment (posts)
+------------------------------ */
+
+/* Prevent any element from causing sideways scroll */
+.paper,
+.container,
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose {
+  overflow-x: hidden; /* extra safety for wide content */
+}
+
+/* Images inside post content (Markdown) */
+.prose img,
+.prose video,
+.prose iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero image (PostLayout) */
+.post-hero {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  margin-top: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+
+  /* Helps avoid “mystery overflow” in some layouts */
+  object-fit: cover;
+}
+
+/* Optional: if you want a consistent hero “window” */
+@media (min-width: 636px) {
+  .post-hero {
+    max-height: 420px; /* tune to taste */
+  }
+}
+
+/* Optional: iframes (YouTube, etc.) behave */
+.prose iframe {
+  width: 100%;
+  border: 0;
+  border-radius: 0.85rem;
+}
+
+/* MathJax readability on paper */
+mjx-container[jax="CHTML"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}

@@ -1,0 +1,52 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const {
+  pageTitle = "Page",
+  description,
+  theme = "midnight",
+  showTitle = true, // NEW
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+
+    <!-- MathJax (global) -->
+    <script is:inline>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["$", "$"], ["\\(", "\\)"]],
+          displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        },
+      };
+    </script>
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="container paper">
+      {showTitle && <h1>{pageTitle}</h1>}
+      <slot />
+    </main>
+
+    <Footer />
+    <script type="module" src="/scripts/menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LangToggle from "../components/LangToggle.astro";
+---
+
+<BaseLayout
+  pageTitle="Inicio"
+  description="Un espacio íntimo y práctico para aprender español con inmersión, claridad y cariño."
+>
+  <LangToggle />
+
+  {/* Spanish (default) */}
+  <section data-lang="es">
+    <p class="meta">
+      Un espacio personalizado para practicar español: con estructura, inmersión y pequeñas cartas de amor.
+    </p>
+
+    <h1>Español, despacio y juntos</h1>
+
+    <h2>Qué es esto</h2>
+    <p>
+      Este sitio es una plataforma de aprendizaje diseñada para practicar español de forma real: conversación,
+      precisión gramatical y uso cotidiano. Aquí no buscamos “rapidez”; buscamos <strong>claridad</strong>.
+    </p>
+
+    <h2>Cómo funciona</h2>
+    <ul>
+      <li>Una lección semanal (75–90 min)</li>
+      <li>Ejercicios cortos diarios (5–15 min)</li>
+      <li>Situaciones clínicas y de la vida real</li>
+      <li>Vocabulario de citas, cariño y comunicación honesta</li>
+    </ul>
+
+    <h2>Por dónde empezar</h2>
+    <ul>
+      <li><a href="/posts/">🗂️ Lecciones y entradas</a></li>
+      <li><a href="/about/">ℹ️ Acerca de este proyecto</a></li>
+    </ul>
+
+    <h2>Una idea clave</h2>
+    <p class="meta">
+      La gramática no es un conjunto de reglas: es un sistema para rastrear significado (quién hace qué, a quién, y cuándo).
+    </p>
+  </section>
+
+  {/* English (hidden by default) */}
+  <section data-lang="en" hidden>
+    <p class="meta">
+      A personalized space to practice Spanish: structure, immersion, and small love letters.
+    </p>
+
+    <h1>Spanish, slowly and together</h1>
+
+    <h2>What this is</h2>
+    <p>
+      This site is a learning platform designed for real Spanish practice: conversation, grammatical precision,
+      and everyday use. We are not optimizing for “speed”; we are optimizing for <strong>clarity</strong>.
+    </p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li>One weekly lesson (75–90 min)</li>
+      <li>Short daily practice (5–15 min)</li>
+      <li>Clinical and real-life scenarios</li>
+      <li>Dating, affection, and honest-communication vocabulary</li>
+    </ul>
+
+    <h2>Where to start</h2>
+    <ul>
+      <li><a href="/posts/">🗂️ Lessons and posts</a></li>
+      <li><a href="/about/">ℹ️ About this project</a></li>
+    </ul>
+
+    <h2>One key idea</h2>
+    <p class="meta">
+      Grammar is not a list of rules: it is a system for tracking meaning (who does what to whom, and when).
+    </p>
+  </section>
+</BaseLayout>
